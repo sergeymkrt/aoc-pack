@@ -1,0 +1,13 @@
+name = "Sleep Rework Reborn"
+filename = "sleeprework-2.0.0+1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a42c5bb932873dacb18f195749c409e170953bd8"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9215238
+project-id = 1748954

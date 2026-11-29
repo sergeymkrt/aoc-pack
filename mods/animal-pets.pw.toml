@@ -1,0 +1,13 @@
+name = "Animal Pets"
+filename = "animal_pets-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8be89f94a3f8986396173ae88bc0baeb8437f037"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8680817
+project-id = 1658792

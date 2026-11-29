@@ -1,0 +1,12 @@
+name = "All of Create Aeronautics - By Me (Curse)"
+version = "1.0.2"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "3f349064e6ab7a60cbf78f5ac340d28e21f51701876b32de59366bbde9838ff9"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.267"

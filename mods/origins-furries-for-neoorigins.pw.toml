@@ -1,0 +1,13 @@
+name = "Origins Furries for NeoOrigins"
+filename = "Origins-Furries-1.21.1-NeoOrigins-1.0.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3b4cb627fc0e6f4e322633d7ba021aa2e44a3b02"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9260765
+project-id = 1592095

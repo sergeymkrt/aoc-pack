@@ -1,0 +1,606 @@
+[events]
+	#Announce to players when an event starts and ends.
+	#FR: Annonce aux joueurs le début et la fin d'une fête.
+	announce = true
+	#No sky visitor and no holiday loot on days of mourning, fasting or remembrance (Good Friday, November 1 and 2, Yom Kippur, Tisha B'Av) and on excludedDays.
+	#FR: Aucun visiteur céleste ni butin de fête les jours de deuil, de jeûne ou de recueillement (Vendredi saint, 1er et 2 novembre, Yom Kippour, Tisha BeAv) et les jours de excludedDays.
+	respectExcludedDays = true
+	#Extra excluded days, MM-DD, every year.
+	#FR: Jours exclus en plus, MM-JJ, chaque année.
+	excludedDays = []
+	#Event ids, highest priority first: when several events are active at once, the first one with a sky visitor flies. Unknown ids are ignored; missing events come last.
+	#FR: Ids des fêtes, la plus prioritaire d'abord : quand plusieurs fêtes sont actives en même temps, la première qui a un visiteur passe dans le ciel. Ids inconnus ignorés ; fêtes absentes à la fin.
+	priority = ["new_years_eve", "christmas"]
+
+	[events.christmas]
+		#CALENDAR (real server date), ALWAYS_ON (all year) or DISABLED.
+		#FR: CALENDAR (date réelle du serveur), ALWAYS_ON (toute l'année) ou DISABLED.
+		#Allowed Values: CALENDAR, ALWAYS_ON, DISABLED
+		mode = "CALENDAR"
+		#First day, MM-DD.
+		#FR: Premier jour, MM-JJ.
+		start = "12-01"
+		#Last day, MM-DD. Before the start = the window spans New Year.
+		#FR: Dernier jour, MM-JJ. Avant le début = la fenêtre passe le Nouvel An.
+		end = "01-06"
+
+	[events.new_years_eve]
+		#CALENDAR (real server date), ALWAYS_ON (all year) or DISABLED.
+		#FR: CALENDAR (date réelle du serveur), ALWAYS_ON (toute l'année) ou DISABLED.
+		#Allowed Values: CALENDAR, ALWAYS_ON, DISABLED
+		mode = "CALENDAR"
+		#First day, MM-DD.
+		#FR: Premier jour, MM-JJ.
+		start = "12-31"
+		#Last day, MM-DD. Before the start = the window spans New Year.
+		#FR: Dernier jour, MM-JJ. Avant le début = la fenêtre passe le Nouvel An.
+		end = "01-01"
+		#Where the event takes place: NEAR_PLAYERS (near each player where the conditions are met; nothing for a player with no valid place in range) or FIXED (the one place of fixedPos, which must meet the event's conditions).
+		#FR: Où se déroule l'événement : NEAR_PLAYERS (près de chaque joueur, là où les conditions sont remplies ; rien pour un joueur sans endroit valable à portée) ou FIXED (le seul endroit de fixedPos, qui doit respecter les conditions de l'événement).
+		#Allowed Values: NEAR_PLAYERS, FIXED
+		location = "NEAR_PLAYERS"
+		#Fixed place, 'dimension@x,y,z' (minecraft:overworld@120,63,-40); empty = none. Set it in game with /festive event new_years_eve location here. Never force-loaded: nothing happens there while its chunk is not loaded.
+		#FR: Endroit fixe, 'dimension@x,y,z' (minecraft:overworld@120,63,-40) ; vide = aucun. Se règle en jeu avec /festive event new_years_eve location here. Jamais chargé de force : rien ne s'y passe tant que son chunk n'est pas chargé.
+		fixedPos = ""
+		#New Year's Eve: during the last minute before midnight (server time) the clock hangs high and comes down, reaching its low point at zero: above the place of fixedPos when location = FIXED (open sky needed), above each player with NEAR_PLAYERS. Off: a clock crosses the sky above each player at midnight instead.
+		#FR: Saint-Sylvestre : pendant la dernière minute avant minuit (heure du serveur), l'horloge est suspendue en hauteur et descend, au plus bas à zéro : au-dessus de l'endroit de fixedPos avec location = FIXED (ciel dégagé requis), au-dessus de chaque joueur avec NEAR_PLAYERS. Désactivé : une horloge traverse le ciel au-dessus de chaque joueur à minuit à la place.
+		midnightDrop = true
+
+[sleigh]
+	#In-game time ranges (ticks, 0-23999) when the sleigh passes. Format 'start-end' or 'dimension@start-end'. A start after the end wraps over dawn. Default: midnight +-1000.
+	#FR: Plages horaires du jeu (ticks, 0-23999) où le traîneau passe. Format 'début-fin' ou 'dimension@début-fin'. Un début après la fin passe par l'aube. Défaut : minuit +-1000.
+	schedule = ["17000-19000"]
+	#Sleigh passes per player and per time range.
+	#FR: Passages par joueur et par plage horaire.
+	# Default: 1
+	# Range: 1 ~ 10
+	passesPerWindow = 1
+	#RACE mode: players closer than this many blocks may share one sleigh, which flies straight over each of them (a player it would miss gets their own). 0 = never share.
+	#FR: Mode RACE : les joueurs à moins de ce nombre de blocs peuvent partager un traîneau, qui passe en ligne droite au-dessus de chacun (un joueur qu'il raterait a le sien). 0 = jamais.
+	# Default: 64
+	# Range: 0 ~ 512
+	shareRadius = 64
+	#Safety cap on simultaneous sleighs per dimension.
+	#FR: Plafond de sécurité de traîneaux simultanés par dimension.
+	# Default: 20
+	# Range: 0 ~ 200
+	maxPerDimension = 20
+	#Dimensions where sleighs pass.
+	#FR: Dimensions où les traîneaux passent.
+	dimensions = ["minecraft:overworld"]
+	#Only players under the open sky get a sleigh.
+	#FR: Seuls les joueurs à ciel ouvert reçoivent un traîneau.
+	requireOpenSky = false
+	#When the night is skipped (sleep, /time add) over a pass a player did not get, its gifts are left on the ground around them at wake.
+	#FR: Quand la nuit est sautée (sommeil, /time add) par-dessus un passage qu'un joueur n'a pas eu, ses cadeaux sont déposés au sol autour de lui au réveil.
+	giftsWhileAsleep = true
+	#Sleigh model (from the mod or a resource pack).
+	#FR: Modèle du traîneau (fourni par le mod ou un resource pack).
+	model = "festiveskies:classic"
+	#Reindeer pulling the sleigh.
+	#FR: Nombre de rennes qui tirent le traîneau.
+	# Default: 8
+	# Range: 4 ~ 8
+	reindeerCount = 8
+	#Lowest flight height above the ground, in blocks.
+	#FR: Hauteur de vol minimale au-dessus du sol, en blocs.
+	# Default: 40
+	# Range: 10 ~ 200
+	altitudeMin = 40
+	#Highest flight height above the ground, in blocks. Capped below the build limit.
+	#FR: Hauteur de vol maximale au-dessus du sol, en blocs. Plafonnée sous la limite de construction.
+	# Default: 60
+	# Range: 10 ~ 200
+	altitudeMax = 60
+	#Flight speed in blocks per second.
+	#FR: Vitesse de vol en blocs par seconde.
+	# Default: 12.0
+	# Range: 1.0 ~ 40.0
+	speed = 12.0
+	#Distance in blocks from the player where the sleigh appears and leaves.
+	#FR: Distance en blocs du joueur où le traîneau apparaît et disparaît.
+	# Default: 160
+	# Range: 48 ~ 512
+	spawnDistance = 160
+	#Chance that a flight path is a gentle curve rather than a straight line.
+	#FR: Chance qu'une trajectoire soit une légère courbe plutôt qu'une ligne droite.
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	curveChance = 0.5
+	#'The sleigh is coming!' announcement with its direction: OFF, CHAT or TITLE.
+	#FR: Annonce 'Le traîneau approche !' avec sa direction : OFF, CHAT ou TITLE.
+	#Allowed Values: OFF, CHAT, TITLE
+	approachAnnounce = "CHAT"
+
+[gifts]
+	#Fewest gifts dropped per pass, at equal distance from each other along the flight.
+	#FR: Nombre minimal de cadeaux largués par passage, à distance égale l'un de l'autre sur le trajet.
+	# Default: 6
+	# Range: 0 ~ 64
+	perPassMin = 6
+	#Most gifts dropped per pass (the count is drawn at random between the two).
+	#FR: Nombre maximal de cadeaux largués par passage (le nombre est tiré au hasard entre les deux).
+	# Default: 12
+	# Range: 0 ~ 64
+	perPassMax = 12
+	#Gifts per pass are multiplied by this on December 24 and 25 (real server date). 1 = no bonus.
+	#FR: Le nombre de cadeaux par passage est multiplié par cette valeur les 24 et 25 décembre (date réelle du serveur). 1 = pas de bonus.
+	# Default: 1.5
+	# Range: 1.0 ~ 5.0
+	christmasNightMultiplier = 1.5
+	#Blocks between two gifts of a pass; the drops are centred on the players flown over (3 gifts: one overhead, one about 15 blocks either side).
+	#FR: Blocs entre deux cadeaux d'un passage ; les largages sont centrés sur les joueurs survolés (3 cadeaux : un au-dessus, un à environ 15 blocs de chaque côté).
+	# Default: 15.0
+	# Range: 4.0 ~ 64.0
+	spacing = 15.0
+	#Minutes before an unopened gift disappears.
+	#FR: Minutes avant qu'un cadeau non ouvert disparaisse.
+	# Default: 10
+	# Range: 1 ~ 1440
+	despawnMinutes = 10
+	#Opening mode: RACE (nearby players share a sleigh, the first to open a gift takes all), PERSONAL (one sleigh per player, whose gifts only that player can open).
+	#FR: Mode d'ouverture : RACE (les joueurs proches partagent un traîneau, le premier qui ouvre un cadeau prend tout), PERSONAL (un traîneau par joueur, dont lui seul peut ouvrir les cadeaux).
+	#Allowed Values: RACE, PERSONAL
+	mode = "RACE"
+	#RACE mode: seconds the gift is reserved for the targeted player. 0 = off.
+	#FR: Mode RACE : secondes de réservation au joueur ciblé. 0 = désactivé.
+	# Default: 0
+	# Range: 0 ~ 600
+	reservedSeconds = 0
+	#Gift landing in lava or the void: RELOCATE to the nearest ground or DISCARD.
+	#FR: Cadeau tombé dans la lave ou le vide : RELOCATE au sol le plus proche ou DISCARD (perdu).
+	#Allowed Values: RELOCATE, DISCARD
+	hazardLanding = "RELOCATE"
+	#Keep gifts off claimed land (FTB Chunks, Open Parties and Claims...) where their player may not build: they land on the nearest free ground instead.
+	#FR: Pas de cadeau sur un terrain protégé (FTB Chunks, Open Parties and Claims...) où son joueur ne peut pas construire : il se pose sur le sol libre le plus proche.
+	respectClaims = true
+	#Launch a flare from a gift when it lands.
+	#FR: Fusée éclairante à l'atterrissage.
+	flare = true
+	#Temporary waypoint on Xaero's Minimap / JourneyMap when installed.
+	#FR: Point de passage temporaire sur Xaero's Minimap / JourneyMap si installé.
+	mapWaypoint = true
+	#Players within this many blocks see the waypoint.
+	#FR: Joueurs à moins de ce nombre de blocs qui voient le point.
+	# Default: 256
+	# Range: 16 ~ 4096
+	mapWaypointRadius = 256
+	#Chance that a common gift is a harmless trap (0.03 = 3%).
+	#FR: Chance qu'un cadeau commun soit un piège inoffensif (0.03 = 3 %).
+	# Default: 0.03
+	# Range: 0.0 ~ 1.0
+	trapChance = 0.03
+	#RACE mode: extra gifts per pass for each player flown over beyond the first (0.1 = +10% per player).
+	#FR: Mode RACE : cadeaux en plus par passage pour chaque joueur survolé après le premier (0.1 = +10 % par joueur).
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	raceBonusPerPlayer = 0.1
+	#RACE mode: highest multiplier of the gifts of a pass from the players flown over.
+	#FR: Mode RACE : multiplicateur maximal des cadeaux d'un passage selon les joueurs survolés.
+	# Default: 1.5
+	# Range: 1.0 ~ 3.0
+	raceBonusMax = 1.5
+	#Gifts left while the players slept go under the closest Festive Skies Christmas tree within this many blocks of the player. 0 = off.
+	#FR: Les cadeaux déposés pendant le sommeil vont sous le sapin de Noël de Festive Skies le plus proche, à moins de ce nombre de blocs du joueur. 0 = désactivé.
+	# Default: 24
+	# Range: 0 ~ 64
+	treeRadius = 24
+
+	#Relative weights of the rarities.
+	#FR: Poids relatifs des raretés.
+	[gifts.rarityWeights]
+		# Default: 70
+		# Range: 0 ~ 10000
+		common = 70
+		# Default: 22
+		# Range: 0 ~ 10000
+		rare = 22
+		# Default: 7
+		# Range: 0 ~ 10000
+		epic = 7
+		# Default: 1
+		# Range: 0 ~ 10000
+		legendary = 1
+
+[shootable]
+	#Projectiles can shake the sleigh to drop a Big Gift.
+	#FR: Les projectiles peuvent secouer le traîneau pour lâcher un Grand Cadeau.
+	enabled = true
+	#Shake gauge of the sleigh.
+	#FR: Jauge de secousse du traîneau.
+	# Default: 10
+	# Range: 1 ~ 1000
+	hitPoints = 10
+	#Points removed by an arrow.
+	#FR: Points retirés par une flèche.
+	# Default: 1
+	# Range: 0 ~ 1000
+	pointsArrow = 1
+	#Points removed by a trident.
+	#FR: Points retirés par un trident.
+	# Default: 1
+	# Range: 0 ~ 1000
+	pointsTrident = 1
+	#Points removed by a snowball.
+	#FR: Points retirés par une boule de neige.
+	# Default: 1
+	# Range: 0 ~ 1000
+	pointsSnowball = 1
+	#Points removed by other projectiles of the entity tag festiveskies:sleigh_projectiles.
+	#FR: Points retirés par les autres projectiles du tag d'entité festiveskies:sleigh_projectiles.
+	# Default: 1
+	# Range: 0 ~ 1000
+	pointsTagged = 1
+	#Announce the player who removes the last point.
+	#FR: Annonce le joueur qui retire le dernier point.
+	announceLastHit = true
+
+[rideable]
+	#Rideable sleigh and its whistle.
+	#FR: Traîneau chevauchable et son sifflet.
+	enabled = true
+	#Whistle chance in a legendary gift (0.02 = 2%).
+	#FR: Chance de sifflet dans un cadeau légendaire (0.02 = 2 %).
+	# Default: 0.02
+	# Range: 0.0 ~ 1.0
+	whistleChanceLegendary = 0.02
+	#Whistle chance in a Big Gift (0.005 = 0.5%).
+	#FR: Chance de sifflet dans un Grand Cadeau (0.005 = 0,5 %).
+	# Default: 0.005
+	# Range: 0.0 ~ 1.0
+	whistleChanceBigGift = 0.005
+	#Flight only while Christmas is active; the sleigh rolls on the ground otherwise.
+	#FR: Vol seulement pendant Noël ; sinon le traîneau roule au sol.
+	seasonalOnly = false
+	#The whistle is bound to its owner and cannot be traded.
+	#FR: Le sifflet est lié à son propriétaire et non échangeable.
+	whistleBound = true
+	#Cruise speed in blocks per second.
+	#FR: Vitesse de croisière en blocs par seconde.
+	# Default: 10.0
+	# Range: 1.0 ~ 40.0
+	speed = 10.0
+	#Extra passengers besides the pilot.
+	#FR: Passagers en plus du pilote.
+	# Default: 1
+	# Range: 0 ~ 3
+	passengers = 1
+	#Dimensions where the sleigh cannot fly.
+	#FR: Dimensions où le traîneau ne peut pas voler.
+	forbiddenDimensions = []
+	#Limit flight time with an energy gauge (version 1.1).
+	#FR: Limite le temps de vol par une jauge d'énergie (version 1.1).
+	energyEnabled = false
+	#Minutes of flight on a full gauge.
+	#FR: Minutes de vol avec une jauge pleine.
+	# Default: 5
+	# Range: 1 ~ 120
+	energyMinutes = 5
+
+[reindeer]
+	#Wild reindeer herds in cold biomes (version 1.2).
+	#FR: Troupeaux de rennes sauvages dans les biomes froids (version 1.2).
+	wildSpawn = true
+
+[karma]
+	#Nice / naughty gauge (version 1.2).
+	#FR: Jauge gentil / vilain (version 1.2).
+	enabled = true
+
+[announce]
+	#Chat announcement when a player opens a gift of at least minRarity.
+	#FR: Annonce dans le chat quand un joueur ouvre un cadeau d'au moins minRarity.
+	enabled = true
+	#Lowest rarity announced.
+	#FR: Rareté minimale annoncée.
+	#Allowed Values: COMMON, RARE, EPIC, LEGENDARY
+	minRarity = "EPIC"
+
+[newYear]
+	#New Year's Eve: real server hour on December 31 when the evening (the Reveillon) starts: the fireworks gauge counts and shows until midnight.
+	#FR: Saint-Sylvestre : heure réelle du serveur, le 31 décembre, où commence la soirée (le Réveillon) : la jauge de feux d'artifice compte et s'affiche jusqu'à minuit.
+	# Default: 18
+	# Range: 0 ~ 23
+	eveningStartHour = 18
+	#Collective fireworks gauge: every rocket a player launches during the evening adds to one server-wide gauge; its tier at midnight sets the size of the finale and the rarity of the midnight gift. Off: no gauge, the finale and the gift use the lowest tier.
+	#FR: Jauge collective de feux d'artifice : chaque fusée lancée par un joueur pendant la soirée remplit une jauge commune au serveur ; son palier à minuit fixe l'ampleur du final et la rareté du cadeau de minuit. Désactivé : pas de jauge, le final et le cadeau prennent le palier le plus bas.
+	fireworkGauge = true
+	#Points of the top tier per player seen during the evening (a rocket is worth 2 points, a toast 1). The lower tiers are at 25 % and 55 % of the top.
+	#FR: Points du palier le plus haut par joueur vu pendant la soirée (une fusée vaut 2 points, un toast 1). Les paliers inférieurs sont à 25 % et 55 % du plus haut.
+	# Default: 60
+	# Range: 2 ~ 10000
+	gaugePointsPerPlayer = 60
+	#Smallest top tier, whatever the number of players.
+	#FR: Palier le plus haut minimal, quel que soit le nombre de joueurs.
+	# Default: 80
+	# Range: 4 ~ 100000
+	gaugeMinGoal = 80
+	#Rockets of one player counted at most per minute (anti-farm); the others still fly but add nothing.
+	#FR: Fusées d'un même joueur comptées au plus par minute (anti-abus) ; les autres partent quand même mais n'ajoutent rien.
+	# Default: 6
+	# Range: 1 ~ 120
+	rocketsPerMinute = 6
+	#Toasting: a sparkling flute used on another player gives both a short Happy New Year effect and counts a little toward the gauge.
+	#FR: Trinquer : une flûte pétillante utilisée sur un autre joueur donne aux deux un court effet Bonne année et compte un peu dans la jauge.
+	toasts = true
+	#Minutes before the same two players can toast again.
+	#FR: Minutes avant que les deux mêmes joueurs puissent trinquer à nouveau.
+	# Default: 5
+	# Range: 0 ~ 1440
+	toastCooldownMinutes = 5
+	#Sparklers crackle with sparks while held or waved. Off: the item stays quiet.
+	#FR: Les cierges magiques crépitent d'étincelles quand on les tient ou les agite. Désactivé : l'objet reste éteint.
+	sparklers = true
+	#The twelve strokes of midnight: a rocket launched on each stroke scores it; the score out of twelve adds a personal reward to the midnight gift.
+	#FR: Les douze coups de minuit : une fusée lancée sur un coup le marque ; le score sur douze ajoute une récompense personnelle au cadeau de minuit.
+	strokes = true
+	#Seconds between two strokes of midnight.
+	#FR: Secondes entre deux coups de minuit.
+	# Default: 1.5
+	# Range: 1.0 ~ 3.0
+	strokeIntervalSeconds = 1.5
+	#Seconds before and after a stroke when a rocket scores it (at most half the interval).
+	#FR: Secondes avant et après un coup pendant lesquelles une fusée le marque (au plus la moitié de l'intervalle).
+	# Default: 0.6
+	# Range: 0.1 ~ 1.5
+	strokeWindowSeconds = 0.6
+	#Rockets handed to each player ten minutes before midnight, once a year, so everyone can mark the strokes. 0 = none.
+	#FR: Fusées remises à chaque joueur dix minutes avant minuit, une fois par an, pour que chacun puisse marquer les coups. 0 = aucune.
+	# Default: 16
+	# Range: 0 ~ 64
+	rocketBundle = 16
+	#The midnight finale: waves of rockets and bouquets after the twelfth stroke, sized by the gauge tier, then the Happy New Year title and the midnight gift.
+	#FR: Le final de minuit : vagues de fusées et de bouquets après le douzième coup, à la mesure du palier de la jauge, puis le titre Bonne année et le cadeau de minuit.
+	finale = true
+	#Length of the finale at the top tier; the lowest tier lasts 60 seconds.
+	#FR: Durée du final au palier le plus haut ; le palier le plus bas dure 60 secondes.
+	# Default: 120
+	# Range: 60 ~ 120
+	finaleSeconds = 120
+	#Text the finale writes in the sky above the clock; {year} is the year that begins, empty means the year. Capitals A to Z, digits, space, ! ? . - + ' & : and a heart; accents are dropped, other characters skipped, at most 12 characters (cut at a word).
+	#FR: Texte que le final écrit dans le ciel au-dessus de l'horloge ; {year} est l'année qui commence, vide veut dire l'année. Majuscules A à Z, chiffres, espace, ! ? . - + ' & : et un cœur ; les accents sont retirés, les autres caractères ignorés, 12 caractères au plus (coupé à un mot).
+	finaleText = "{year}"
+	#January 1: a player outdoors under open sky at the first in-game dawn after the real New Year gets a day-long blessing and a keepsake, once a year.
+	#FR: 1er janvier : un joueur dehors sous le ciel à la première aube du jeu après le vrai Nouvel An reçoit une bénédiction pour la journée et un souvenir, une fois par an.
+	firstSunrise = true
+
+[afterParty]
+	#The After Party: boss fights in the mod's own dimension, where players never take real damage. Off: no announcement and nobody can enter.
+	#FR: The After Party : combats de boss dans la dimension du mod, où les joueurs ne prennent jamais de vrais dégâts. Désactivé : aucune annonce et personne ne peut entrer.
+	enabled = true
+	#Once per holiday, a fight is announced right after the holiday's main event (Christmas: after the sleigh passes of the night of December 24 to 25; New Year's Eve: after the midnight fireworks).
+	#FR: Une fois par fête, un combat est annoncé juste après l'événement principal de la fête (Noël : après les passages du traîneau de la nuit du 24 au 25 décembre ; Nouvel An : après le feu d'artifice de minuit).
+	mainEventFight = true
+	#Seconds between the announcement and the start of the fight, to get ready.
+	#FR: Secondes entre l'annonce et le début du combat, pour se préparer.
+	# Default: 300
+	# Range: 0 ~ 1800
+	leadSeconds = 300
+	#Seconds between the announcement and the start when an admin starts a fight now (command or admin menu).
+	#FR: Secondes entre l'annonce et le début quand un admin lance un combat tout de suite (commande ou menu d'administration).
+	# Default: 60
+	# Range: 0 ~ 600
+	startNowLeadSeconds = 60
+	#While players wait for the fight, a reminder with the time left is sent every this many seconds (0 = no reminders).
+	#FR: Pendant l'attente du combat, un rappel indiquant le temps restant est envoyé toutes les X secondes (0 = aucun rappel).
+	# Default: 60
+	# Range: 0 ~ 600
+	reminderSeconds = 60
+	#Seconds before the start at which the last message, with the clickable text to join, is sent. When the lead time is shorter, it is sent with the first message.
+	#FR: Secondes avant le début auxquelles est envoyé le dernier message, avec le texte cliquable pour rejoindre. Quand le délai est plus court, il part avec le premier message.
+	# Default: 30
+	# Range: 1 ~ 600
+	joinMessageSeconds = 30
+	#Seconds the dome takes to rise over the lobby at the end of the countdown, before the players are sent to the boss arena (0 = no dome: they are sent a moment before the boss appears).
+	#FR: Secondes que met le dôme à se refermer sur le salon à la fin du compte à rebours, avant que les joueurs partent dans l'arène du boss (0 = pas de dôme : ils partent juste avant l'apparition du boss).
+	# Default: 8
+	# Range: 0 ~ 30
+	domeSeconds = 8
+	#Extra fights, server time: 'event@MM-DD HH:MM' once that day, 'event@HH:MM' every day the event is on. The event must have a boss.
+	#FR: Combats en plus, heure du serveur : 'fête@MM-JJ HH:MM' une fois ce jour-là, 'fête@HH:MM' chaque jour où la fête est active. La fête doit avoir un boss.
+	extraTimes = []
+	#Players needed in the arena when the fight starts; with fewer it is cancelled.
+	#FR: Joueurs nécessaires dans l'arène au début du combat ; avec moins, il est annulé.
+	# Default: 1
+	# Range: 1 ~ 100
+	minPlayers = 1
+	#Players admitted in the arena at most.
+	#FR: Nombre maximal de joueurs admis dans l'arène.
+	# Default: 20
+	# Range: 1 ~ 100
+	maxPlayers = 20
+	#Groups of fewer players than a boss mechanic asks for may still beat it: a player may wind several keys or open a trapped gift alone, and the windows grow with the missing players. Off: the strict rules (three players for the keys, two per gift).
+	#FR: Les groupes plus petits que ce qu'une mécanique de boss demande peuvent quand même la réussir : un joueur peut remonter plusieurs clés ou ouvrir seul un cadeau piégé, et les délais s'allongent avec les joueurs manquants. Désactivé : règles strictes (trois joueurs pour les clés, deux par cadeau).
+	smallGroups = true
+	#Players may still enter once the fight has begun.
+	#FR: Les joueurs peuvent encore entrer une fois le combat commencé.
+	lateEntry = true
+	#A player who disconnects during a fight: EXPEL (back home at the next login) or KEEP_PLACE (place and combat health kept for keepPlaceSeconds).
+	#FR: Un joueur qui se déconnecte pendant un combat : EXPEL (renvoyé chez lui à la connexion suivante) ou KEEP_PLACE (place et vie de combat gardées pendant keepPlaceSeconds).
+	#Allowed Values: EXPEL, KEEP_PLACE
+	disconnect = "KEEP_PLACE"
+	#With disconnect = KEEP_PLACE, seconds the place is kept.
+	#FR: Avec disconnect = KEEP_PLACE, secondes pendant lesquelles la place est gardée.
+	# Default: 120
+	# Range: 10 ~ 1800
+	keepPlaceSeconds = 120
+	#After a victory, the boss comes back for another fight (announced again after respawnDelaySeconds).
+	#FR: Après une victoire, le boss revient pour un autre combat (annoncé de nouveau après respawnDelaySeconds).
+	respawnAfterVictory = false
+	#After a wipe (every player out), the boss starts again at full health in a new fight, announced after respawnDelaySeconds.
+	#FR: Après une défaite générale (tous les joueurs dehors), le boss repart de zéro dans un nouveau combat, annoncé après respawnDelaySeconds.
+	respawnAfterWipe = true
+	#Seconds before a boss that comes back starts its new fight.
+	#FR: Secondes avant que le boss qui revient commence son nouveau combat.
+	# Default: 60
+	# Range: 10 ~ 1800
+	respawnDelaySeconds = 60
+	#Seconds the winners stay in the arena once the boss is gone, rewards given at the start, before they are sent home (they may leave earlier).
+	#FR: Secondes pendant lesquelles les vainqueurs restent dans l'arène une fois le boss disparu, récompenses données au début, avant d'être renvoyés chez eux (ils peuvent partir avant).
+	# Default: 30
+	# Range: 0 ~ 300
+	victoryLingerSeconds = 30
+	#Combat health at entry: COPY (exact copy of the player's health bar, absorption included) or FIXED (fixedHealth points for everyone).
+	#FR: Vie de combat à l'entrée : COPY (copie exacte de la barre de vie du joueur, absorption comprise) ou FIXED (fixedHealth points pour tout le monde).
+	#Allowed Values: COPY, FIXED
+	combatHealth = "COPY"
+	#With combatHealth = FIXED, the combat health points (20 = 10 hearts).
+	#FR: Avec combatHealth = FIXED, les points de vie de combat (20 = 10 cœurs).
+	# Default: 20
+	# Range: 1 ~ 1024
+	fixedHealth = 20
+	#Armour, weapons, tools and shields wear out in the arena.
+	#FR: L'armure, les armes, les outils et les boucliers s'usent dans l'arène.
+	equipmentWear = false
+	#Players may eat in the arena.
+	#FR: Les joueurs peuvent manger dans l'arène.
+	allowEating = true
+	#Players may place and break blocks in the arena (creative players always may).
+	#FR: Les joueurs peuvent poser et casser des blocs dans l'arène (les joueurs en créatif le peuvent toujours).
+	allowBuilding = false
+	#Fighters are held inside the arena cylinder (platform radius, floor to arenaCeiling), whatever lets them move: flight, elytra, jetpacks, teleports.
+	#FR: Les combattants sont gardés dans le cylindre de l'arène (rayon de la plateforme, du sol à arenaCeiling), quel que soit leur moyen de déplacement : vol, élytres, jetpacks, téléports.
+	containment = true
+	#Testing aid: one player may do alone what a boss asks of several players (wind every key of the Midnight Clock). Leave off on a real server.
+	#FR: Aide aux tests : un joueur peut faire seul ce qu'un boss demande à plusieurs (remonter toutes les clés de l'Horloge de minuit). À laisser désactivé sur un vrai serveur.
+	soloTesting = false
+	#Height of the arena ceiling in blocks above the floor (above jumps and spike launches, about 5 blocks).
+	#FR: Hauteur du plafond de l'arène en blocs au-dessus du sol (au-dessus des sauts et des projections des pics, environ 5 blocs).
+	# Default: 48
+	# Range: 6 ~ 256
+	arenaCeiling = 48
+	#Scenery around each boss arena (a snowy clearing for Christmas, a city square for New Year), built once per world in the background while players wait in the lobby. Off, the boss arenas keep their bare floor.
+	#FR: Décor autour de chaque arène de boss (une clairière enneigée pour Noël, une place de ville pour le Nouvel An), construit une fois par monde en arrière-plan pendant que les joueurs attendent dans le salon. Désactivé, les arènes de boss gardent leur sol nu.
+	arenaScenery = true
+	#Blocks of a scenery placed per server tick while it is built; what is left when the fight starts is placed at once.
+	#FR: Blocs d'un décor posés par tick serveur pendant sa construction ; ce qui reste au début du combat est posé d'un coup.
+	# Default: 4000
+	# Range: 500 ~ 100000
+	sceneryBlocksPerTick = 4000
+	#Rewards after a victory, from the boss's loot table (festiveskies:after_party/<boss>, replaceable by a datapack).
+	#FR: Récompenses après une victoire, tirées de la table de butin du boss (festiveskies:after_party/<boss>, remplaçable par un datapack).
+	rewards = true
+	#Rewards one player may receive per event and per year.
+	#FR: Récompenses qu'un joueur peut recevoir par fête et par an.
+	# Default: 1
+	# Range: 0 ~ 100
+	rewardsPerPlayer = 1
+
+	[afterParty.snowman]
+		#Christmas boss: health per point of the fighters present when the fight starts; each fighter counts max health + armour + armour toughness (16.5: about 800 for one player in full diamond).
+		#FR: Boss de Noël : vie par point des combattants présents au début du combat ; chacun compte vie maximale + armure + robustesse d'armure (16,5 : environ 800 pour un joueur en diamant).
+		# Default: 16.5
+		# Range: 0.1 ~ 1000.0
+		healthPerPlayerPoint = 16.5
+		#Christmas boss: lowest health, whatever the fighters.
+		#FR: Boss de Noël : vie minimale, quels que soient les combattants.
+		# Default: 400
+		# Range: 50 ~ 1000000
+		healthMin = 400
+		#Christmas boss: highest health, whatever the fighters.
+		#FR: Boss de Noël : vie maximale, quels que soient les combattants.
+		# Default: 20000
+		# Range: 50 ~ 1000000
+		healthMax = 20000
+		#Seconds a lit brazier burns before it goes out (phase 1).
+		#FR: Secondes pendant lesquelles un brasero allumé brûle avant de s'éteindre (phase 1).
+		# Default: 8
+		# Range: 2 ~ 60
+		brazierBurnSeconds = 8
+		#Seconds the ice armour stays down once the four braziers burn together.
+		#FR: Secondes pendant lesquelles l'armure de glace reste tombée une fois les quatre braseros allumés ensemble.
+		# Default: 15
+		# Range: 3 ~ 120
+		armourWindowSeconds = 15
+		#Combat health taken by a player inside the giant snowball impact.
+		#FR: Vie de combat perdue par un joueur dans la zone d'impact de la boule de neige géante.
+		# Default: 10.0
+		# Range: 0.0 ~ 200.0
+		snowballDamage = 10.0
+		#Combat health taken per tick inside the blizzard breath.
+		#FR: Vie de combat perdue par tick dans le souffle de blizzard.
+		# Default: 0.75
+		# Range: 0.0 ~ 20.0
+		breathDamagePerTick = 0.75
+		#Minutes of fight after which the storm empties the arena; the appearance and the phase changes do not count.
+		#FR: Minutes de combat au bout desquelles la tempête vide l'arène ; l'apparition et les changements de phase ne comptent pas.
+		# Default: 12
+		# Range: 1 ~ 60
+		enrageMinutes = 12
+		#Christmas boss: size of the phase 1 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss de Noël : taille de la barre de vie de la phase 1, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase1HealthShare = 0.6
+		#Christmas boss: size of the phase 2 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss de Noël : taille de la barre de vie de la phase 2, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase2HealthShare = 0.6
+		#Christmas boss: size of the phase 3 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss de Noël : taille de la barre de vie de la phase 3, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase3HealthShare = 0.6
+
+	[afterParty.clock]
+		#New Year boss: health per point of the fighters present when the fight starts (max health + armour + armour toughness each).
+		#FR: Boss du Nouvel An : vie par point des combattants présents au début du combat (vie maximale + armure + robustesse d'armure chacun).
+		# Default: 16.5
+		# Range: 0.1 ~ 1000.0
+		healthPerPlayerPoint = 16.5
+		#New Year boss: lowest health, whatever the fighters.
+		#FR: Boss du Nouvel An : vie minimale, quels que soient les combattants.
+		# Default: 400
+		# Range: 50 ~ 1000000
+		healthMin = 400
+		#New Year boss: highest health, whatever the fighters.
+		#FR: Boss du Nouvel An : vie maximale, quels que soient les combattants.
+		# Default: 20000
+		# Range: 50 ~ 1000000
+		healthMax = 20000
+		#Seconds of turning that wind a key fully (phase 1).
+		#FR: Secondes à tourner pour remonter complètement une clé (phase 1).
+		# Default: 3
+		# Range: 1 ~ 30
+		windSeconds = 3
+		#Seconds a wound key waits for the two others before it unwinds.
+		#FR: Secondes pendant lesquelles une clé remontée attend les deux autres avant de se détendre.
+		# Default: 12
+		# Range: 2 ~ 120
+		keyWindowSeconds = 12
+		#Seconds the clock stays stunned, and open to hits, once the three keys are wound.
+		#FR: Secondes pendant lesquelles l'horloge reste étourdie, et vulnérable, une fois les trois clés remontées.
+		# Default: 10
+		# Range: 2 ~ 120
+		stunSeconds = 10
+		#Seconds between two of the twelve strokes of midnight (phase 3); the fight is lost at the twelfth.
+		#FR: Secondes entre deux des douze coups de minuit (phase 3) ; le combat est perdu au douzième.
+		# Default: 20
+		# Range: 5 ~ 300
+		tollSeconds = 20
+		#Seconds between the recording of the fighters' spots and the rewind that sends them back there.
+		#FR: Secondes entre l'enregistrement des positions des combattants et le retour en arrière qui les y ramène.
+		# Default: 4
+		# Range: 2 ~ 20
+		rewindSeconds = 4
+		#Seconds the slow and fast time zones stay on the floor.
+		#FR: Secondes pendant lesquelles les zones de temps lent et rapide restent au sol.
+		# Default: 10
+		# Range: 2 ~ 60
+		warpSeconds = 10
+		#New Year boss: size of the phase 1 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss du Nouvel An : taille de la barre de vie de la phase 1, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase1HealthShare = 0.6
+		#New Year boss: size of the phase 2 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss du Nouvel An : taille de la barre de vie de la phase 2, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase2HealthShare = 0.6
+		#New Year boss: size of the phase 3 health bar, as a share of the health computed from the fighters (0.6: the three bars hold 1.8 times that health).
+		#FR: Boss du Nouvel An : taille de la barre de vie de la phase 3, en part de la vie calculée d'après les combattants (0,6 : les trois barres font 1,8 fois cette vie).
+		# Default: 0.6
+		# Range: 0.05 ~ 5.0
+		phase3HealthShare = 0.6

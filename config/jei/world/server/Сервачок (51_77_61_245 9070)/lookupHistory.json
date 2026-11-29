@@ -1,0 +1,21 @@
+[
+  {"version":1},
+  {"ingredient":{"id":"backpacked:backpack"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"simplyswords:stormbringer"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"redomesticate:pet_bed_white"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"camerapture:camera","components":"{\"camerapture:camera_active\":0b}"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createfood:waffle_batter"},"type":"fluid_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createfood:waffle"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createfood:mini_waffle"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createfood:cream_mini_waffle"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createfood:cream_mini_waffle_glow_berry"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"create_wrapped:purple_present"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"create_deep_dark:molten_echo"},"type":"fluid_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"create_deep_dark:echo_ingot"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"create_deep_dark:echo_armor_chestplate"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createcafe:lychee_tea"},"type":"fluid_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"createcafe:lychee_milk_tea"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"create_blaze_burner_fuels:fiery_coal"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"cluttered:imperial_chair"},"type":"item_stack","bookmarkType":"INGREDIENT"},
+  {"ingredient":{"id":"drivebywire:controller_hub"},"type":"item_stack","bookmarkType":"INGREDIENT"}
+]

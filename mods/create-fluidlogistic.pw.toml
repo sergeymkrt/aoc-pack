@@ -1,0 +1,13 @@
+name = "Create: FluidLogistics"
+filename = "fluidlogistics-1.3.3-mc1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "38a48c007e3c57ef9348e2d0ae66c89801633e2f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9712748
+project-id = 1475079

@@ -1,0 +1,13 @@
+name = "Butchery"
+filename = "butchery-5.3.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1d2dba88742dbe8b21b8d7337aec2ce55f6d12db"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9112346
+project-id = 973620

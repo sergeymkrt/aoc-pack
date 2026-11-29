@@ -1,0 +1,13 @@
+name = "Create Aeronautics: Throwable Rope Connector"
+filename = "create_aeronautics_throwable_rope_connector-0.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "32a016b25214a3d07b68413a502429d3542b11fb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9659103
+project-id = 1529882

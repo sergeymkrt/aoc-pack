@@ -1,0 +1,32 @@
+#Volume of the sleigh's music and sounds, 0 to 1 (under the music slider).
+#FR: Volume de la musique et des sons du traîneau, 0 à 1 (sous le curseur Musique).
+# Default: 1.0
+# Range: 0.0 ~ 1.0
+jingleVolume = 1.0
+#Density of the mod's particles, 0 (none) to 1 (all).
+#FR: Densité des particules du mod, 0 (aucune) à 1 (toutes).
+# Default: 1.0
+# Range: 0.0 ~ 1.0
+particleDensity = 1.0
+#Show on-screen titles (event start, sleigh approach).
+#FR: Affiche les titres à l'écran (début de fête, approche du traîneau).
+showTitles = true
+#Play the event's music when it starts (music volume slider).
+#FR: Joue la musique de la fête à son ouverture (curseur de volume Musique).
+eventMusic = true
+#Strength of the After Party boss effects (particles, screen flashes, camera shake), 0 (off) to 2 (double); the game's particle setting still applies.
+#FR: Intensité des effets des boss de l'After Party (particules, flashs, secousses de caméra), 0 (aucun) à 2 (double) ; le réglage des particules du jeu s'applique toujours.
+# Default: 1.0
+# Range: 0.0 ~ 2.0
+bossEffects = 1.0
+#Play the After Party boss music in the arena during a fight (music volume slider).
+#FR: Joue la musique du boss de l'After Party dans l'arène pendant le combat (curseur Musique).
+bossMusic = true
+#Amount of the mod's own fireworks (shells, party shells, the New Year finale), 0 (off) to 1 (all); the game's particle setting still applies. Vanilla rockets are not concerned.
+#FR: Quantité des feux d'artifice du mod (bombes, bombes de fête, final du Nouvel An), 0 (aucun) à 1 (tous) ; le réglage des particules du jeu s'applique toujours. Les fusées vanilla ne sont pas concernées.
+# Default: 1.0
+# Range: 0.0 ~ 1.0
+fireworks = 1.0
+#With an Iris shader pack in use, draw the After Party skies after the world and the boss fogs as layers of fog, which most packs keep. Turn off if a pack makes them too bright: the sky and fog are then left to the pack. No effect without a shader pack.
+#FR: Avec un pack de shaders Iris actif, dessine les ciels de l'After Party après le monde et les brouillards des boss en couches de brouillard, que la plupart des packs gardent. À désactiver si un pack les rend trop lumineux : ciel et brouillard sont alors laissés au pack. Sans effet sans pack de shaders.
+shaderPackSky = true

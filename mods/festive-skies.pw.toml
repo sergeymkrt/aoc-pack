@@ -1,0 +1,13 @@
+name = "Festive Skies"
+filename = "festiveskies-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "197591562f74d68ec4d94d545f4ace201fd9e406"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9828760
+project-id = 1788180

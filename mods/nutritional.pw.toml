@@ -1,0 +1,13 @@
+name = "Nutritional"
+filename = "nutritional-1.21.1-1.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "735f9e2a205ead430ff82321664ef8d7e1369340"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8642218
+project-id = 1579319

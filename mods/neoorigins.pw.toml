@@ -1,0 +1,13 @@
+name = "NeoOrigins"
+filename = "neoorigins-2.2.42-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e4476a0ae19b64dd1a95f44406a0f3fe9c9ba5bd"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9812814
+project-id = 1495375

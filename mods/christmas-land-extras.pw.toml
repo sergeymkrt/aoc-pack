@@ -1,0 +1,13 @@
+name = "Christmas Land Extras"
+filename = "christmas_land_extras-1.5.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "36f9a8ba8d3177073e4d57b4a91004186f93db40"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 5983383
+project-id = 1143804

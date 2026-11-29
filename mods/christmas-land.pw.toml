@@ -1,0 +1,13 @@
+name = "Christmas Land"
+filename = "christmas_land-1.4.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "eaee01e31a8fca7fe30847733c9ab645bdb28b0e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 7123640
+project-id = 1123514

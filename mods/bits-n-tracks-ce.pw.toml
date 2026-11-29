@@ -1,0 +1,13 @@
+name = "Create: Bits 'n' Tracks Community Edition"
+filename = "bits_n_tracks-3.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "79ab56017484f00877ef941a692379bf9b01f0ee"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9566276
+project-id = 1749612

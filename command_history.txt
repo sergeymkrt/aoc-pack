@@ -1,0 +1,46 @@
+/chunky radius 3000
+/chunky
+/gamemode creative
+/tp theprophetess FortuneInferno
+/veinminer
+/veinminer settings
+/veinminer blocks
+/veinminer presets Logs
+/tp CRICETO
+/tp theprophetess
+/give @s neoorigins:orb_of_origin
+/tp CRICETO
+/heal CRICETO
+/heal
+/tp theprophetess
+/veinminer
+/veinminer presets
+/veinminer presets Logs
+/veinminer settings
+/veinminer toggle
+/veinminer help
+/gamemode survival
+/gamemode creative
+/tp theprophetess
+/veinminer blocks add minecraft:stone
+/tp theprophetess
+/sethome
+/tp theprophetess
+/gamemode survival
+/tp theprophetess
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival
+/gamemode creative
+/gamemode survival

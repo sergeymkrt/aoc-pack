@@ -1,0 +1,13 @@
+name = "Arabic Modded Translations [AR-SA]"
+filename = "Ar_sa_translations_v5.zip"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cd96ac6ddc820f4cd4e9a770586d5187fee421c3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9687428
+project-id = 1742165

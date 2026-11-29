@@ -1,0 +1,13 @@
+name = "Origins Classes+ for NeoOrigins"
+filename = "origins_classes_plus_for_neoorigins-0.0.1-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "80fa334d1e5e4be1c33d1232703651c80bc4f19d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9842189
+project-id = 1834438

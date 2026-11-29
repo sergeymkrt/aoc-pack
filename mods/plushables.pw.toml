@@ -1,0 +1,13 @@
+name = "Plushables"
+filename = "plushables-neoforge-2.3.3+1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f09741cff9c80e857ee9fb38cbff4c4283d321d0"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8898926
+project-id = 318603

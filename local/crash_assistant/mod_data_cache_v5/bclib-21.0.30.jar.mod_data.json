@@ -1,0 +1,1 @@
+{"fileSize":2172712,"lastModifiedMillis":1795896205332,"mod":{"jarName":"bclib-21.0.30.jar","modId":"bclib","name":"BCLib","version":"21.0.30","mixinConfigs":["bclib.mixins.client.json","bclib.mixins.common.json","ui.mixins.client.json"],"jarJarMods":[],"curseForgeHash":4055222817,"modrinthHash":"cfeeb3b7f073352df1cf32a071fad9b65a929395"}}
